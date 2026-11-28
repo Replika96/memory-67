@@ -4,69 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Flashcards</title>
+<link rel="stylesheet" href="../study.css">
 <style>
-  :root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e3e0d8;--accent:#2f5d50;
-        --again:#b4442f;--hard:#7d7468;--good:#2f7a4f;--easy:#2d63a8;
-        --c-new:#2d63a8;--c-lrn:#b4442f;--c-rev:#2f7a4f;--c-young:#c58b1b;--c-mature:#2f7a4f;--c-gray:#8a8a90}
-  @media (prefers-color-scheme:dark){:root{--bg:#17181a;--card:#222326;--ink:#ececee;--muted:#9a9aa0;--line:#33343a;--accent:#7fbfa9;--c-new:#6b9be0;--easy:#3f78c4}}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  h1{font-size:18px;margin:0;font-weight:650}
-  h3{margin:22px 0 8px}
-  nav{display:flex;gap:6px}
-  nav button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer}
-  nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-  main{max-width:760px;margin:0 auto;padding:20px}
-  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:10px}
-  @media (max-width:560px){.stats{grid-template-columns:repeat(3,1fr)}}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-  .stat b{display:block;font-size:22px}
-  .stat span{font-size:12px;color:var(--muted)}
-  .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 6px;display:flex}
-  .bar i{display:block;height:100%}
-  .today{font-size:13px;color:var(--muted);margin-bottom:18px}
-  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;font-size:14px;color:var(--muted)}
-  select,input[type=number],input[type=search]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-  .counts{display:flex;justify-content:center;gap:14px;font-weight:650;margin-bottom:10px;font-variant-numeric:tabular-nums}
-  .counts span.cur{text-decoration:underline;text-underline-offset:4px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:300px;padding:34px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;position:relative}
-  .card .word{font-size:38px;font-weight:650;letter-spacing:-.01em}
-  .card .tr{color:var(--muted);margin-top:6px}
-  .card .ans{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;width:100%}
-  .card .ru{font-size:24px;font-weight:550}
-  .card .ex{margin-top:14px;font-style:italic}
-  .card .exru{color:var(--muted);font-size:14px;margin-top:4px}
-  .card .note{margin-top:14px;font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px;display:inline-block}
-  .card .tag{position:absolute;top:12px;left:14px;font-size:12px;color:var(--muted)}
-  .speak{position:absolute;top:10px;right:12px;border:none;background:none;font-size:20px;cursor:pointer;color:var(--muted)}
-  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-  .actions.single{grid-template-columns:1fr}
-  .actions button{font:inherit;font-weight:600;padding:10px 6px 12px;border-radius:10px;border:none;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px}
-  .actions button small{font-weight:500;opacity:.85;font-size:12px}
-  .r1{background:var(--again)}.r2{background:var(--hard)}.r3{background:var(--good)}.r4{background:var(--easy)}
-  .show{background:var(--accent);padding:14px!important}
-  .sub{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--muted)}
-  .link{background:none;border:none;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:0}
-  .link:disabled{color:var(--muted);cursor:default}
-  .done{cursor:default}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{color:var(--muted);font-weight:500}
-  .pill{font-size:12px;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
-  .p-new{background:var(--c-gray)}.p-learning{background:var(--c-lrn)}.p-young{background:var(--c-young)}.p-mature{background:var(--c-mature)}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-  .hidden{display:none}
-  p.small,li{font-size:13px;color:var(--muted);line-height:1.5}
-  .muted{color:var(--muted);font-size:12px}
+  #card { min-height: 290px; padding-block: 60px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere; }
+  .card .word { font-size: clamp(30px, 5vw, 46px); font-weight: 730; line-height: 1.14; letter-spacing: -.04em; }
+  .card .tr { color: var(--muted); margin-top: 8px; }
+  .card .ans { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); width: 100%; }
+  .card .ru { font-size: 24px; font-weight: 650; }
+  .card .ex { margin-top: 12px; font-style: italic; }
+  .card .exru { color: var(--muted); font-size: 14px; margin-top: 5px; }
+  .card .note { display: inline-block; margin-top: 12px; padding: 8px 12px; border-radius: 8px; background: var(--soft); font-size: 13px; }
+  .card .tag { position: absolute; inset-block-start: 14px; inset-inline-start: 14px; max-width: calc(100% - 73px); }
+  .speak { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; min-width: 40px; min-height: 40px; font-size: 17px; cursor: pointer; }
+  .speak:hover { border-color: var(--accent); }
+  #tab-list table { width: 100%; min-width: 540px; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; font-size: 14px; }
+  td, th { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  @media (max-width: 600px) {
+    #card { min-height: 245px; padding-block-end: 24px; }
+    #card .word { font-size: clamp(23px, 7vw, 30px) !important; }
+    .card .ru { font-size: 21px; }
+  }
 </style>
 <link rel="stylesheet" href="../library.css">
-<meta name="theme-color" content="#203e34">
+<meta name="theme-color" content="#142f27">
 <link rel="manifest" href="../app.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <script defer src="../register.js"></script>
 </head>
-<body>
+<body class="study study-eng">
 <div class="library-bar">
   <a class="library-name" href="../index.html">Мои карточки</a>
   <nav class="deck-switch" aria-label="Выбор колоды">
@@ -75,8 +42,8 @@
     <a href="../ivan/index.html">Batman</a>
   </nav>
 </div>
-<header>
-  <h1>Английский · B1–B2</h1>
+<header class="study-header">
+  <h1>Английский <small>B1–B2</small></h1>
   <nav aria-label="Разделы колоды">
     <button data-tab="study" class="active">Учить</button>
     <button data-tab="list">Список слов</button>
@@ -92,9 +59,9 @@
   <!-- STUDY -->
   <section id="tab-study">
     <div class="controls">
-      Партия: <select id="batchSel"></select>
+      <label>Партия <select id="batchSel"></select></label>
       <label>Упражнения <select id="dirSel"><option value="mixed">Вперемешку</option><option value="ru">RU → EN</option><option value="en">EN → RU</option><option value="gap">Примеры с пропуском</option></select></label>
-      Новых в день: <input type="number" id="newLimit" min="0" max="100" style="width:64px">
+      <label class="limit">Новых в день <input type="number" id="newLimit" min="0" max="100"></label>
     </div>
     <div class="study-tools">
       <span id="studySync" role="status">Проверяем синхронизацию…</span>
@@ -476,7 +443,7 @@ function renderStudy(){
     : `<div class="actions single"><button class="show" id="showBtn">Показать ответ</button></div>`;
 
   area.innerHTML = `${counts}
-    <div class="card" id="card">
+    <div class="card ${flipped ? 'flipped' : ''}" id="card">
       <span class="tag">${exerciseNames[c.kind]} · ${statusRu[st]}${progress[c.id]?.lapses ? ` · провалов: ${progress[c.id].lapses}` : ''}</span>
       <button ${c.kind !== 'en' && !flipped ? 'hidden' : ''} class="speak" id="speakBtn" title="Произнести (S)">🔊</button>
       ${front}

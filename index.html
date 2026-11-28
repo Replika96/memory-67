@@ -5,26 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Мои карточки</title>
   <link rel="stylesheet" href="library.css">
-<meta name="theme-color" content="#203e34">
-<link rel="manifest" href="app.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<script defer src="register.js"></script>
+  <meta name="theme-color" content="#f7f5ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141e19" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <script defer src="register.js"></script>
 </head>
-<body class="library">
-  <div class="library-bar"><span class="library-name">Мои карточки</span></div>
+<body class="library home-library">
+  <header class="library-bar">
+    <a class="library-name" href="index.html">Мои карточки</a>
+    <nav class="deck-switch" aria-label="Колоды">
+      <a href="eng/flashcards.html">Английский</a>
+      <a href="android/flashcards.html">Android</a>
+      <a href="ivan/index.html">Batman</a>
+    </nav>
+  </header>
   <main>
-    <h1>Колоды</h1>
-    <div class="deck-grid">
-      <a class="deck-tile" href="eng/flashcards.html">
-        <span class="deck-symbol" aria-hidden="true">Aa</span>
-        <h2>Английский</h2><p>Лексика B1–B2, перевод и произношение</p>
-      </a>
-      <a class="deck-tile" href="android/flashcards.html">
-        <span class="deck-symbol code" aria-hidden="true">{ }</span>
-        <h2>Android</h2><p>Теория разработки, вопросы и примеры кода</p>
-      </a>
-      <a class="deck-tile" href="ivan/index.html"><h2>Batman</h2><p>Колоды по предметам и урокам</p></a>
-    </div>
+    <section class="library-hero" aria-labelledby="home-title">
+      <div class="library-hero-copy">
+        <h1 id="home-title">Учебные<br><span>карточки</span></h1>
+        <p>Учи слова и повторяй теорию. Тренажёр подберёт дату следующего повтора после каждого ответа.</p>
+        <a href="#decks">К колодам <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section id="decks" aria-labelledby="decks-title">
+      <h2 id="decks-title">Выбери колоду</h2>
+      <div class="deck-grid">
+        <a class="deck-tile english-tile" href="eng/flashcards.html">
+          <span class="deck-symbol" aria-hidden="true">Aa</span>
+          <span class="tile-arrow" aria-hidden="true">↗</span>
+          <h3>Английский</h3>
+          <p>Слова B1–B2, произношение и примеры с пропусками</p>
+        </a>
+        <a class="deck-tile android-tile" href="android/flashcards.html">
+          <span class="deck-symbol code" aria-hidden="true">{ }</span>
+          <span class="tile-arrow" aria-hidden="true">↗</span>
+          <h3>Android</h3>
+          <p>Теория Android и Kotlin, самопроверка и примеры кода</p>
+        </a>
+        <a class="deck-tile batman-tile" href="ivan/index.html">
+          <span class="deck-symbol" aria-hidden="true">B</span>
+          <span class="tile-arrow" aria-hidden="true">↗</span>
+          <h3>Batman</h3>
+          <p>Каталог колод по предметам и урокам</p>
+        </a>
+      </div>
+    </section>
   </main>
 </body>
 </html>

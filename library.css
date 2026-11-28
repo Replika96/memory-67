@@ -84,3 +84,228 @@
 .bookmark { font-size:13px; flex-shrink:0; }
 .bookmark[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
 @media(max-width:600px) { .row-head { flex-wrap:wrap; } }
+
+/* Library navigation and home page */
+:is(.home-library, .study) {
+  --masthead-bg: #faf8f0;
+  --masthead-ink: #183429;
+  --masthead-muted: #4c6256;
+  --masthead-line: #dbded1;
+  --masthead-active: #e8efda;
+  --focus-ring: #457855;
+  --masthead-width: 960px;
+}
+:is(.home-library, .study) .library-bar {
+  box-sizing: border-box;
+  justify-content: space-between;
+  gap: 9px 24px;
+  min-height: 64px;
+  padding: 10px max(20px, calc((100% - var(--masthead-width)) / 2));
+  background: var(--masthead-bg);
+  color: var(--masthead-ink);
+  border-bottom: 1px solid var(--masthead-line);
+}
+:is(.home-library, .study) .library-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  letter-spacing: -.02em;
+}
+:is(.home-library, .study) .library-name::before {
+  content: "";
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  background:
+    linear-gradient(#dff19a, #dff19a) 7px 8px / 11px 8px no-repeat,
+    linear-gradient(#9db96d, #9db96d) 11px 13px / 11px 8px no-repeat,
+    #203e34;
+}
+:is(.home-library, .study) .deck-switch {
+  flex-wrap: wrap;
+  gap: 3px;
+}
+:is(.home-library, .study) .deck-switch a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--masthead-muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+:is(.home-library, .study) .deck-switch a:is(:hover, [aria-current]) {
+  background: var(--masthead-active);
+  color: var(--masthead-ink);
+}
+:is(.home-library, .study) :is(.library-bar a, .library-hero a, .deck-tile):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.home-library {
+  --masthead-width: 1120px;
+  --bg: #f7f5ee;
+  --card: #fffdf7;
+  --ink: #19332a;
+  --muted: #53635a;
+  --line: #dedfd3;
+  font-family: Inter, system-ui, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+.home-library main {
+  max-width: var(--masthead-width);
+  padding: clamp(22px, 4vw, 48px) 20px 68px;
+  box-sizing: content-box;
+}
+.library-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 386px;
+  border-radius: 26px;
+  background: #142f27;
+  color: #fbf9ef;
+}
+.library-hero::before {
+  position: absolute;
+  inset: 0 0 0 37%;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, #142f27 0%, #142f2700 32%),
+    url("flashcard-still-life.jpg") 50% 50% / cover no-repeat;
+}
+.library-hero-copy {
+  padding: 40px clamp(28px, 6vw, 72px);
+  max-width: min(47%, 496px);
+}
+.home-library .library-hero h1 {
+  margin: 0;
+  font-size: clamp(46px, 6.2vw, 82px);
+  font-weight: 750;
+  line-height: .97;
+  letter-spacing: -.075em;
+}
+.library-hero h1 span { color: #dff19a; }
+.library-hero p {
+  margin: 20px 0 24px;
+  max-width: 29ch;
+  color: #dce7d6;
+  line-height: 1.55;
+  font-size: clamp(14px, 1.5vw, 16px);
+}
+.library-hero a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  border-radius: 9px;
+  background: #dff19a;
+  color: #192e22;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 750;
+}
+.library-hero a:hover { background: #eef8bb; }
+.home-library .library-hero a:focus-visible { outline-color: #dff19a; }
+.home-library #decks { margin-top: clamp(27px, 4vw, 48px); scroll-margin-top: 18px; }
+.home-library #decks-title {
+  margin: 0 0 15px;
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 730;
+  letter-spacing: -.05em;
+}
+.home-library .deck-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.home-library .deck-tile {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 23px;
+  border-radius: 17px;
+  box-shadow: 0 3px 9px #152e1810;
+  transition: border-color .16s, box-shadow .16s, transform .16s;
+}
+.home-library .deck-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--focus-ring);
+  box-shadow: 0 10px 24px #152e181c;
+}
+.home-library .deck-tile h3 {
+  margin: 18px 0 5px;
+  font-size: clamp(21px, 2.2vw, 27px);
+  letter-spacing: -.04em;
+}
+.home-library .deck-tile p { font-size: 14px; }
+.home-library .deck-symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 51px;
+  height: 51px;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 12px;
+  background: #f2e6d8;
+  color: #704322;
+  font: 650 23px/1 Inter, system-ui, sans-serif;
+}
+.home-library .android-tile .deck-symbol {
+  background: #e4edcb;
+  color: #344921;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+}
+.home-library .batman-tile .deck-symbol { background: #252729; color: #f3d581; }
+.tile-arrow {
+  position: absolute;
+  inset: 24px 24px auto auto;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :is(.home-library, .study) {
+    --masthead-bg: #18251e;
+    --masthead-ink: #f0f2e7;
+    --masthead-muted: #c1cbbd;
+    --masthead-line: #35453a;
+    --masthead-active: #324237;
+    --focus-ring: #b9d47d;
+  }
+  .home-library {
+    --bg: #141e19;
+    --card: #202d24;
+    --ink: #f0f2e7;
+    --muted: #c0ccbd;
+    --line: #3a4a3d;
+    color-scheme: dark;
+  }
+}
+@media (max-width: 720px) {
+  .home-library .deck-grid { grid-template-columns: 1fr; gap: 10px; }
+  .home-library .deck-tile {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    gap: 2px 14px;
+    padding: 16px 45px 16px 16px;
+  }
+  .home-library .deck-tile h3 { margin: 0; }
+  .home-library .deck-tile p { grid-column: 2; }
+  .home-library .deck-symbol { grid-row: span 2; align-self: center; }
+  .tile-arrow { inset: 18px 17px auto auto; }
+}
+@media (max-width: 560px) {
+  :is(.home-library, .study) .library-bar { padding-inline: 14px; }
+  :is(.home-library, .study) .deck-switch a { padding-inline: 9px; }
+  .home-library main { padding: 16px 14px 38px; }
+  .library-hero { min-height: 304px; border-radius: 18px; }
+  .library-hero::before {
+    inset: 0;
+    background: linear-gradient(90deg, #142f27 2%, #142f27ea 39%, #142f2730 100%),
+      url("flashcard-still-life.jpg") 68% 50% / cover no-repeat;
+  }
+  .library-hero-copy { padding: 27px 24px; max-width: 75%; }
+  .home-library .library-hero h1 { font-size: clamp(38px, 11vw, 55px); }
+  .library-hero p { margin: 14px 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-library .deck-tile { transition: none; }
+}
