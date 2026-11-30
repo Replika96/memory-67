@@ -17,6 +17,7 @@
   .card .tag { position: absolute; inset-block-start: 14px; inset-inline-start: 14px; max-width: calc(100% - 73px); }
   .speak { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; min-width: 40px; min-height: 40px; font-size: 17px; cursor: pointer; }
   .speak:hover { border-color: var(--accent); }
+  .quota-note { margin: 0 0 12px; text-align: center; }
   #tab-list table { width: 100%; min-width: 540px; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; font-size: 14px; }
   td, th { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   th { color: var(--muted); font-weight: 600; }
@@ -287,20 +288,20 @@ function queues(now = Date.now()){
   const lrnNow = lrnAll.filter(c => progress[c.id].due <= now);
   const lrnAhead = lrnAll.filter(c => progress[c.id].due <= now + CFG.learnAheadMin*MIN);
   const rev = cards.filter(c => { const s = statusOf(c.id); return (s === 'young' || s === 'mature') && progress[c.id].due <= now; });
-  const fresh = newLeft() ? cards.filter(c => statusOf(c.id) === 'new') : [];
-  return { lrnAll, lrnNow, lrnAhead, rev, fresh };
+  const fresh = cards.filter(c => statusOf(c.id) === 'new');
+  const newAvailable = Math.min(fresh.length, newLeft());
+  return { lrnAll, lrnNow, lrnAhead, rev, fresh, newAvailable };
 }
 
 let current = null, flipped = false, lastId = null, undoStack = [], sessionDone = 0;
 
-function pickNext(){
-  const q = queues();
+function pickNext(q = queues()){
   // 1) карточки на шагах изучения, срок которых наступил
   const due = q.lrnNow.find(c => c.id !== lastId);
   if(due) return due;
   // 2) повторения и новые вперемешку
   const reviews = q.rev.filter(c => c.id !== lastId);
-  const nRev = reviews.length, nNew = Math.min(q.fresh.length, newLeft());
+  const nRev = reviews.length, nNew = q.newAvailable;
   if(nRev || nNew){
     const takeNew = nNew && (!nRev || Math.random() < nNew / (nNew + nRev));
     if(takeNew){
@@ -390,7 +391,7 @@ function renderStats(){
      <div class="stat"><b style="color:var(--c-mature)">${c.mature}</b><span>изучено (≥21 д)</span></div>
      <div class="stat"><b style="color:var(--c-young)">${c.young}</b><span>повторяю</span></div>
      <div class="stat"><b style="color:var(--c-lrn)">${c.learning}</b><span>учу</span></div>
-     <div class="stat"><b style="color:var(--c-gray)">${c.new}</b><span>новых</span></div>`;
+     <div class="stat"><b style="color:var(--c-gray)">${c.new}</b><span>новых в выборке</span></div>`;
   const t = cards.length || 1;
   document.getElementById('bar').innerHTML =
     `<i style="width:${c.mature/t*100}%;background:var(--c-mature)"></i><i style="width:${c.young/t*100}%;background:var(--c-young)"></i><i style="width:${c.learning/t*100}%;background:var(--c-lrn)"></i>`;
@@ -405,12 +406,18 @@ function renderStudy(){
   clearTimeout(waitTimer);
   const area = document.getElementById('studyArea');
   const q = queues();
+  // A changed limit or a sync can use up the quota while a new exercise is open.
+  if(current && statusOf(current.id) === 'new' && !q.newAvailable){
+    current = pickNext(q);
+    flipped = false;
+  }
   const cur = current ? (statusOf(current.id) === 'new' ? 'n' : isLrn(progress[current.id]) ? 'l' : 'r') : '';
-  const nN = Math.min(q.fresh.length, newLeft()), nL = q.lrnAhead.length, nR = q.rev.length;
+  const limitReached = q.fresh.length > 0 && !q.newAvailable;
   const counts = `<div class="counts">
-      <span style="color:var(--c-new)" class="${cur==='n'?'cur':''}" title="Новые задания в пределах дневного лимита">Новых · ${nN}</span>
-      <span style="color:var(--c-lrn)" class="${cur==='l'?'cur':''}" title="на изучении">${nL}</span>
-      <span style="color:var(--c-rev)" class="${cur==='r'?'cur':''}" title="к повторению">${nR}</span></div>`;
+      <span style="color:var(--c-new)" class="${cur==='n'?'cur':''}" title="Новые задания в пределах дневного лимита">Новых сегодня · ${q.newAvailable}</span>
+      <span style="color:var(--c-lrn)" class="${cur==='l'?'cur':''}" title="на изучении">${q.lrnAhead.length}</span>
+      <span style="color:var(--c-rev)" class="${cur==='r'?'cur':''}" title="к повторению">${q.rev.length}</span></div>
+      ${limitReached ? '<p class="small quota-note">Лимит новых на сегодня исчерпан. Он общий для всех партий и режимов английской колоды.</p>' : ''}`;
 
   if(!current){
     const nextLrn = q.lrnAll[0];
@@ -418,8 +425,7 @@ function renderStudy(){
       progress[c.id].due - (c.id === lastId ? 0 : CFG.learnAheadMin*MIN))) - Date.now() : null;
     area.innerHTML = `${counts}<div class="card done">
       <div class="word" style="font-size:28px">${nextLrn ? 'Пауза до повторения' : sessionDone ? 'На сегодня всё 🎉' : 'Сейчас нечего повторять'}</div>
-      <p class="small">${nextLrn ? `Следующая карточка на изучении — через ${fmtMs(progress[nextLrn.id].due - Date.now())}.` : 'Повторения придут по расписанию.'}
-      ${newDoneToday() >= settings.newLimit ? '<br>Лимит новых на сегодня исчерпан — его можно поднять сверху.' : ''}</p>
+      <p class="small">${nextLrn ? `Следующая карточка на изучении — через ${fmtMs(progress[nextLrn.id].due - Date.now())}.` : 'Повторения придут по расписанию.'}</p>
       <div class="row" style="justify-content:center">${undoStack.length ? '<button class="btn" id="undoBtn">Отменить последний ответ</button>' : ''}</div></div>`;
     const ub = document.getElementById('undoBtn'); if(ub) ub.onclick = undo;
     waitTimer = setTimeout(() => { if(!current) next(); },
@@ -496,7 +502,7 @@ function renderList(){
   document.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => { delete progress[b.dataset.reset]; save(); renderStats(); renderList(); if(!current) next(); });
   document.querySelectorAll('[data-known]').forEach(b => b.onclick = () => {
     const id = byId[b.dataset.known].id; markKnown(id); renderList();
-    if(!current || current.id === id || (statusOf(current.id) === 'new' && !newLeft())) next(); else renderStudy(); });
+    if(!current || current.id === id) next(); else renderStudy(); });
 }
 
 // ================== экспорт / импорт ==================

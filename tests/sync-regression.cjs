@@ -25,8 +25,8 @@ function storage(initial = {}) {
 }
 function dom() {
   const nodes = new Map(), banners = [];
-  const element = () => ({textContent:'',hidden:false,children:[],
-    setAttribute(){},append(...children){this.children.push(...children);},click(){this.onclick?.();}});
+  const element = () => ({textContent:'',hidden:false,children:[],value:'',
+    querySelectorAll:()=>[],setAttribute(){},append(...children){this.children.push(...children);},click(){this.onclick?.();}});
   return {banners,nodes,document:{
     createElement:element,
     getElementById(id){if(!nodes.has(id)) nodes.set(id,element());return nodes.get(id);},
@@ -73,7 +73,64 @@ async function cloudFixture() {
   return {context,disk,view,writes};
 }
 
+function checkEnglishDailyLimit() {
+  const view = dom();
+  const context = vm.createContext({
+    window:{dispatchEvent(){}},
+    document:{...view.document, addEventListener(){}, querySelectorAll:()=>[]},
+    progressStorage:{read:(_,fallback)=>fallback,write:()=>true},
+    CustomEvent:class {}, scheduleWrite(){}, setTimeout(){}, clearTimeout(){}, assert,
+  });
+  vm.runInContext(source('eng/cards.js'),context);
+  const script = source('eng/flashcards.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+  vm.runInContext(script,context);
+  vm.runInContext(`
+    const changeLimit = value => document.getElementById('newLimit').onchange({target:{value}});
+    const screen = () => document.getElementById('studyArea').innerHTML;
+    const day = dayKey(Date.now());
+    settings.newDay = {date:day,count:50};
+    stats[day] = {reviews:50,again:0,new:50};
+    changeLimit(50);
+    document.getElementById('batchSel').onchange({target:{value:'7'}});
+    assert.equal(current,null,'selecting a batch shares the daily quota');
+    assert.ok(queues().fresh.length > 0,'the selected batch still has unseen exercises');
+    assert.ok(screen().includes('Лимит новых на сегодня исчерпан'));
+
+    changeLimit(51);
+    assert.ok(current && statusOf(current.id)==='new');
+    assert.ok(screen().includes('Новых сегодня · 1'));
+    flip();
+    answer(4);
+    assert.equal(current,null,'exactly one extra new exercise is allowed');
+    assert.equal(newDoneToday(),51);
+    undo();
+    assert.ok(current && statusOf(current.id)==='new','undo makes the slot available again');
+    assert.equal(newDoneToday(),50);
+
+    flip();
+    changeLimit(50);
+    assert.equal(current,null,'lowering the limit clears even an open answer');
+    assert.equal(flipped,false);
+    assert.ok(screen().includes('Новых сегодня · 0'));
+
+    changeLimit(51);
+    flip();
+    settings.newDay.count = 51;
+    stats[day].new = 51;
+    progress[168] = schedule(undefined,4,Date.now()-7*DAY,false);
+    refreshAll({preserveCard:true});
+    assert.equal(current.id,168,'sync that fills the limit swaps a new card for a due review');
+    assert.equal(flipped,false);
+    assert.ok(screen().includes('Новых сегодня · 0'));
+    flip();
+    answer(4);
+    assert.equal(newDoneToday(),51,'reviews do not spend new-card quota');
+  `,context);
+  console.log('PASS: English daily quota across batches, limit changes, undo and sync refresh');
+}
+
 async function run() {
+  checkEnglishDailyLimit();
   const empty = seed('empty',10);
   const answer = edit('answer',100,{1:{last:100,reps:1}},{today:{reviews:1}});
   const sameBackup = seed('backup',200,{1:{last:100,reps:1}},{today:{reviews:1}});
