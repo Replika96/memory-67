@@ -1,22 +1,22 @@
 :root {
   color-scheme: light;
-  --bg: #f6f4ed;
-  --card: #fffefa;
-  --ink: #142f27;
-  --muted: #526057;
-  --line: #dedfd3;
-  --accent: #245745;
-  --pear: #dff19a;
-  --on-pear: #142f27;
-  --soft: #eef0e7;
-  --shadow: 0 16px 40px #142f270d, 0 1px 2px #142f2708;
+  --bg: #f0f7fc;
+  --card: #ffffff;
+  --ink: #122e45;
+  --muted: #4a6377;
+  --line: #d0e0ec;
+  --accent: #195e91;
+  --action-bg: #bee3ff;
+  --action-ink: #103653;
+  --soft: #e7f1f8;
+  --shadow: 0 16px 40px #163c580d, 0 1px 2px #163c5808;
   --again: #9e412e;
   --c-new: #315c98;
   --c-lrn: #9e412e;
   --c-rev: #2e674e;
   --c-young: #7d550a;
   --c-mature: #2e674e;
-  --c-gray: #616a61;
+  --c-gray: #516577;
   --r1-bg: #f9e6df;
   --r2-bg: #f3ead4;
   --r3-bg: #e2eedd;
@@ -25,22 +25,24 @@
   --r2-ink: #6c4c16;
   --r3-ink: #255339;
   --r4-ink: #51417b;
-  --code-bg: #f3f3eb;
+  --code-bg: #edf4fa;
   --hl-k: #8041a3;
   --hl-s: #2e674e;
-  --hl-c: #63685c;
+  --hl-c: #536578;
   --hl-a: #835307;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #121c18;
-    --card: #1c2822;
-    --ink: #ecf0e8;
-    --muted: #b1c0b5;
-    --line: #35453b;
-    --accent: #b8dda7;
-    --soft: #26352c;
+    --bg: #101c2b;
+    --card: #192b3e;
+    --ink: #edf6ff;
+    --muted: #bacdde;
+    --line: #344a60;
+    --accent: #9dd5ff;
+    --action-bg: #8bcafa;
+    --action-ink: #102b41;
+    --soft: #23394d;
     --shadow: 0 16px 40px #0003;
     --again: #ef9c88;
     --c-new: #a2c2f1;
@@ -48,7 +50,7 @@
     --c-rev: #a9d8a5;
     --c-young: #e8c37b;
     --c-mature: #a9d8a5;
-    --c-gray: #b1c0b5;
+    --c-gray: #aebfd0;
     --r1-bg: #442923;
     --r2-bg: #3d3421;
     --r3-bg: #2a412f;
@@ -57,10 +59,10 @@
     --r2-ink: #f5d599;
     --r3-ink: #c5e8ba;
     --r4-ink: #ddd0f9;
-    --code-bg: #17211b;
+    --code-bg: #142438;
     --hl-k: #dab4f0;
     --hl-s: #b3d79d;
-    --hl-c: #aeb6a9;
+    --hl-c: #a9bdcf;
     --hl-a: #edc180;
   }
 }
@@ -75,7 +77,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: Geist, 
 .study-header nav { display: flex; align-items: center; gap: 3px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
 .study-header nav button, .btn { font: inherit; font-size: 14px; font-weight: 630; cursor: pointer; border-radius: 10px; }
 .study-header nav button { min-height: 36px; padding: 6px 12px; color: var(--muted); background: transparent; border: 0; }
-.study-header nav button.active { background: var(--pear); color: var(--on-pear); }
+.study-header nav button.active { background: var(--action-bg); color: var(--action-ink); }
 .study-header nav button:not(.active):hover, .btn:hover { background: var(--soft); color: var(--ink); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 .study [hidden] { display: none; }
@@ -111,7 +113,7 @@ select, input[type=number], input[type=search] { font: inherit; font-size: 14px;
 .actions button { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; min-height: 50px; padding: 8px 4px; border: 1px solid transparent; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 750; cursor: pointer; }
 .actions button:hover { border-color: currentColor; }
 .actions button small { font-size: 12px; font-weight: 600; }
-.actions .show { background: var(--pear); color: var(--on-pear); }
+.actions .show { background: var(--action-bg); color: var(--action-ink); }
 .r1 { background: var(--r1-bg); color: var(--r1-ink); }
 .r2 { background: var(--r2-bg); color: var(--r2-ink); }
 .r3 { background: var(--r3-bg); color: var(--r3-ink); }

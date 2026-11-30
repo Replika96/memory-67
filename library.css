@@ -87,12 +87,12 @@
 
 /* Library navigation and home page */
 :is(.home-library, .study) {
-  --masthead-bg: #faf8f0;
-  --masthead-ink: #183429;
-  --masthead-muted: #4c6256;
-  --masthead-line: #dbded1;
-  --masthead-active: #e8efda;
-  --focus-ring: #457855;
+  --masthead-bg: #f7fbff;
+  --masthead-ink: #122e45;
+  --masthead-muted: #425f77;
+  --masthead-line: #d3e2ef;
+  --masthead-active: #deeffd;
+  --focus-ring: #1d6eaa;
   --masthead-width: 960px;
 }
 :is(.home-library, .study) .library-bar {
@@ -118,9 +118,9 @@
   height: 29px;
   border-radius: 8px;
   background:
-    linear-gradient(#dff19a, #dff19a) 7px 8px / 11px 8px no-repeat,
-    linear-gradient(#9db96d, #9db96d) 11px 13px / 11px 8px no-repeat,
-    #203e34;
+    linear-gradient(#bce7ff, #bce7ff) 7px 8px / 11px 8px no-repeat,
+    linear-gradient(#73b8e3, #73b8e3) 11px 13px / 11px 8px no-repeat,
+    #1b4563;
 }
 :is(.home-library, .study) .deck-switch {
   flex-wrap: wrap;
@@ -143,11 +143,13 @@
 }
 .home-library {
   --masthead-width: 1120px;
-  --bg: #f7f5ee;
-  --card: #fffdf7;
-  --ink: #19332a;
-  --muted: #53635a;
-  --line: #dedfd3;
+  --bg: #f0f7fc;
+  --card: #fafdff;
+  --ink: #122e45;
+  --muted: #45627a;
+  --line: #d3e2ef;
+  --hero-bg: #102b42;
+  --hero-accent: #bae6ff;
   font-family: Inter, system-ui, "Segoe UI", sans-serif;
   color-scheme: light;
 }
@@ -164,16 +166,17 @@
   overflow: hidden;
   min-height: 386px;
   border-radius: 26px;
-  background: #142f27;
-  color: #fbf9ef;
+  background: var(--hero-bg);
+  color: #f7fbff;
 }
 .library-hero::before {
   position: absolute;
   inset: 0 0 0 37%;
   z-index: -1;
   content: "";
-  background: linear-gradient(90deg, #142f27 0%, #142f2700 32%),
-    url("flashcard-still-life.jpg") 50% 50% / cover no-repeat;
+  background: linear-gradient(90deg, var(--hero-bg), transparent 36%),
+    url("flashcard-still-life.jpg") 50% 50% / cover no-repeat #538bb8;
+  background-blend-mode: normal, luminosity;
 }
 .library-hero-copy {
   padding: 40px clamp(28px, 6vw, 72px);
@@ -186,11 +189,11 @@
   line-height: .97;
   letter-spacing: -.075em;
 }
-.library-hero h1 span { color: #dff19a; }
+.library-hero h1 span { color: var(--hero-accent); }
 .library-hero p {
   margin: 20px 0 24px;
   max-width: 29ch;
-  color: #dce7d6;
+  color: #e6f4ff;
   line-height: 1.55;
   font-size: clamp(14px, 1.5vw, 16px);
 }
@@ -200,14 +203,14 @@
   gap: 14px;
   padding: 11px 16px;
   border-radius: 9px;
-  background: #dff19a;
-  color: #192e22;
+  background: var(--hero-accent);
+  color: #112e48;
   text-decoration: none;
   font-size: 14px;
   font-weight: 750;
 }
-.library-hero a:hover { background: #eef8bb; }
-.home-library .library-hero a:focus-visible { outline-color: #dff19a; }
+.library-hero a:hover { background: #def3ff; }
+.home-library .library-hero a:focus-visible { outline-color: var(--hero-accent); }
 .home-library #decks { margin-top: clamp(27px, 4vw, 48px); scroll-margin-top: 18px; }
 .home-library #decks-title {
   margin: 0 0 15px;
@@ -222,13 +225,13 @@
   min-width: 0;
   padding: 23px;
   border-radius: 17px;
-  box-shadow: 0 3px 9px #152e1810;
+  box-shadow: 0 3px 9px #0f375b10;
   transition: border-color .16s, box-shadow .16s, transform .16s;
 }
 .home-library .deck-tile:hover {
   transform: translateY(-3px);
   border-color: var(--focus-ring);
-  box-shadow: 0 10px 24px #152e181c;
+  box-shadow: 0 10px 24px #0f375b1c;
 }
 .home-library .deck-tile h3 {
   margin: 18px 0 5px;
@@ -244,13 +247,13 @@
   box-sizing: border-box;
   padding: 0;
   border-radius: 12px;
-  background: #f2e6d8;
-  color: #704322;
+  background: #dff1ff;
+  color: #205a85;
   font: 650 23px/1 Inter, system-ui, sans-serif;
 }
 .home-library .android-tile .deck-symbol {
-  background: #e4edcb;
-  color: #344921;
+  background: #e9ebfb;
+  color: #424d89;
   font-family: "IBM Plex Mono", Consolas, monospace;
 }
 .home-library .batman-tile .deck-symbol { background: #252729; color: #f3d581; }
@@ -263,19 +266,19 @@
 }
 @media (prefers-color-scheme: dark) {
   :is(.home-library, .study) {
-    --masthead-bg: #18251e;
-    --masthead-ink: #f0f2e7;
-    --masthead-muted: #c1cbbd;
-    --masthead-line: #35453a;
-    --masthead-active: #324237;
-    --focus-ring: #b9d47d;
+    --masthead-bg: #132438;
+    --masthead-ink: #edf6ff;
+    --masthead-muted: #bbcee1;
+    --masthead-line: #30465d;
+    --masthead-active: #223b52;
+    --focus-ring: #96cefa;
   }
   .home-library {
-    --bg: #141e19;
-    --card: #202d24;
-    --ink: #f0f2e7;
-    --muted: #c0ccbd;
-    --line: #3a4a3d;
+    --bg: #0e1c2a;
+    --card: #172a3d;
+    --ink: #edf6ff;
+    --muted: #bbcee1;
+    --line: #30465d;
     color-scheme: dark;
   }
 }
@@ -299,8 +302,9 @@
   .library-hero { min-height: 304px; border-radius: 18px; }
   .library-hero::before {
     inset: 0;
-    background: linear-gradient(90deg, #142f27 2%, #142f27ea 39%, #142f2730 100%),
-      url("flashcard-still-life.jpg") 68% 50% / cover no-repeat;
+    background: linear-gradient(90deg, var(--hero-bg) 2%, #102b42f5 45%, #102b4238 100%),
+      url("flashcard-still-life.jpg") 68% 50% / cover no-repeat #538bb8;
+    background-blend-mode: normal, luminosity;
   }
   .library-hero-copy { padding: 27px 24px; max-width: 75%; }
   .home-library .library-hero h1 { font-size: clamp(38px, 11vw, 55px); }
