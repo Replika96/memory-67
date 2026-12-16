@@ -26,8 +26,14 @@
 /android/*
 !/eng/cards.js
 !/eng/flashcards.html
+!/eng/study.js
 !/android/cards.js
 !/android/flashcards.html
+
+!/beginner/
+/beginner/*
+!/beginner/cards.js
+!/beginner/flashcards.html
 
 !/finance/
 /finance/*

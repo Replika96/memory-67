@@ -73,17 +73,22 @@ async function cloudFixture() {
   return {context,disk,view,writes};
 }
 
-function checkEnglishDailyLimit() {
+function openEnglishDeck(name, localStorage = storage().data) {
   const view = dom();
   const context = vm.createContext({
     window:{dispatchEvent(){}},
-    document:{...view.document, addEventListener(){}, querySelectorAll:()=>[]},
-    progressStorage:{read:(_,fallback)=>fallback,write:()=>true},
+    document:{...view.document, body:{dataset:{deck:name}}, addEventListener(){}, querySelectorAll:()=>[]},
+    localStorage,
     CustomEvent:class {}, scheduleWrite(){}, setTimeout(){}, clearTimeout(){}, assert,
   });
-  vm.runInContext(source('eng/cards.js'),context);
-  const script = source('eng/flashcards.html').match(/<script>([\s\S]*?)<\/script>/)[1];
-  vm.runInContext(script,context);
+  vm.runInContext(source('progress-storage.js'),context);
+  vm.runInContext(source(name+'/cards.js'),context);
+  vm.runInContext(source('eng/study.js'),context);
+  return context;
+}
+
+function checkEnglishDailyLimit() {
+  const context = openEnglishDeck('eng');
   vm.runInContext(`
     const changeLimit = value => document.getElementById('newLimit').onchange({target:{value}});
     const screen = () => document.getElementById('studyArea').innerHTML;
@@ -129,8 +134,43 @@ function checkEnglishDailyLimit() {
   console.log('PASS: English daily quota across batches, limit changes, undo and sync refresh');
 }
 
+function checkBeginnerProgress() {
+  const mainKey = 'eng-flashcards-progress-v2';
+  const saved = JSON.stringify({1:{state:'review',ivl:30,last:100,due:100}});
+  const {data} = storage({[mainKey]:saved});
+  const context = openEnglishDeck('beginner', data);
+  vm.runInContext(`
+    assert.equal(settings.newLimit,5);
+    assert.equal(settings.batch,'1');
+    assert.equal(current.kind,'en');
+    assert.equal(current.wordId,1);
+    assert.equal(statusOf(1),'new');
+    assert.equal(deck.length,words.length * 2);
+    assert.ok(document.getElementById('batchSel').innerHTML.includes('Транспорт и дорога'));
+    flip();
+    answer(4);
+    assert.equal(newDoneToday(),1);
+    document.getElementById('dirSel').onchange({target:{value:'ru'}});
+    assert.equal(current.kind,'ru');
+    document.getElementById('batchSel').onchange({target:{value:'3'}});
+    assert.equal(current.batch,3);
+    assert.throws(() => checkFormat({format:'sm2-v2',progress:{}}), /Английский A2/);
+    checkFormat(buildExport());
+  `, context);
+  assert.equal(data.getItem(mainKey),saved);
+  const reopened = openEnglishDeck('beginner', data);
+  assert.equal(vm.runInContext("progress[1].state + ':' + settings.exerciseMode", reopened),'review:ru');
+  const main = openEnglishDeck('eng', data);
+  assert.equal(vm.runInContext("progress[1].last", main),100);
+  assert.equal(vm.runInContext("settings.exerciseMode", main),'mixed');
+  assert.equal(vm.runInContext("FILE_DB", main),'english-cards');
+  assert.equal(vm.runInContext("FILE_DB", reopened),'beginner-english-cards');
+  console.log('PASS: A2 topics, both directions, separate local progress and backup format');
+}
+
 async function run() {
   checkEnglishDailyLimit();
+  checkBeginnerProgress();
   const empty = seed('empty',10);
   const answer = edit('answer',100,{1:{last:100,reps:1}},{today:{reviews:1}});
   const sameBackup = seed('backup',200,{1:{last:100,reps:1}},{today:{reviews:1}});

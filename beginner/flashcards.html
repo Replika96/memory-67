@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Английский A2 · Мои карточки</title>
+<link rel="stylesheet" href="../study.css">
+<style>
+  #card { min-height: 290px; padding-block: 60px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere; }
+  .card .word { font-size: clamp(30px, 5vw, 46px); font-weight: 730; line-height: 1.14; letter-spacing: -.04em; }
+  .card .tr { color: var(--muted); margin-top: 8px; }
+  .card .ans { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); width: 100%; }
+  .card .ru { font-size: 24px; font-weight: 650; }
+  .card .ex { margin-top: 12px; font-style: italic; }
+  .card .exru { color: var(--muted); font-size: 14px; margin-top: 5px; }
+  .card .note { display: inline-block; margin-top: 12px; padding: 8px 12px; border-radius: 8px; background: var(--soft); font-size: 13px; }
+  .card .tag { position: absolute; inset-block-start: 14px; inset-inline-start: 14px; max-width: calc(100% - 73px); }
+  .speak { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; min-width: 40px; min-height: 40px; font-size: 17px; cursor: pointer; }
+  .speak:hover { border-color: var(--accent); }
+  .quota-note { margin: 0 0 12px; text-align: center; }
+  #tab-list table { width: 100%; min-width: 540px; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; font-size: 14px; }
+  td, th { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  @media (max-width: 600px) {
+    #card { min-height: 245px; padding-block-end: 24px; }
+    #card .word { font-size: clamp(23px, 7vw, 30px) !important; }
+    .card .ru { font-size: 21px; }
+  }
+</style>
+<link rel="stylesheet" href="../library.css">
+<meta name="theme-color" content="#f7fbff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#132438" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../app.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<script defer src="../register.js"></script>
+</head>
+<body class="study study-eng" data-deck="beginner">
+<div class="library-bar">
+  <a class="library-name" href="../index.html">Мои карточки</a>
+  <nav class="deck-switch" aria-label="Выбор колоды">
+    <a href="flashcards.html" aria-current="page">Английский A2</a>
+    <a href="../eng/flashcards.html">Английский B1–B2</a>
+    <a href="../android/flashcards.html">Android</a>
+    <a href="../ivan/index.html">Batman</a>
+  </nav>
+</div>
+<header class="study-header">
+  <h1>Английский A2</h1>
+  <nav aria-label="Разделы колоды">
+    <button data-tab="study" class="active">Учить</button>
+    <button data-tab="list">Список слов</button>
+    <button data-tab="settings">Прогресс</button>
+  </nav>
+</header>
+
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="bar" id="bar"></div>
+  <div class="today" id="today"></div>
+
+  <!-- STUDY -->
+  <section id="tab-study">
+    <div class="controls">
+      <label>Тема <select id="batchSel"></select></label>
+      <label>Направление <select id="dirSel"><option value="en">С английского на русский</option><option value="ru">С русского на английский</option></select></label>
+      <label class="limit">Новых в день <input type="number" id="newLimit" min="0" max="100"></label>
+    </div>
+    <div class="study-tools">
+      <span id="studySync" role="status">Проверяем синхронизацию…</span>
+      <button type="button" class="link" id="studyLogin" hidden>Войти для синхронизации</button>
+    </div>
+    <div id="studyArea"></div>
+  </section>
+
+  <!-- LIST -->
+  <section id="tab-list" class="hidden">
+    <div class="controls">
+      <input type="search" id="search" placeholder="Поиск…">
+      <select id="statusFilter">
+        <option value="bookmarked">⚑ Отмеченные</option>
+        <option value="" selected>Все</option><option value="new">Новые</option><option value="learning">Учу</option>
+        <option value="young">Повторяю</option><option value="mature">Изучено</option>
+      </select>
+    </div>
+    <table><thead><tr><th>Слово</th><th>Перевод</th><th>Статус</th><th>Интервал · ease</th><th>Повтор</th><th></th></tr></thead><tbody id="listBody"></tbody></table>
+  </section>
+
+  <!-- SETTINGS / PROGRESS -->
+  <section id="tab-settings" class="hidden">
+    <h3>Сохранение и синхронизация</h3>
+    <p class="small">Прогресс этой колоды автоматически сохраняется в браузере. Вход через Google синхронизирует его между устройствами.</p>
+    <p class="small" id="cloudStatus" role="status">Подключение к облаку…</p>
+    <button class="btn" id="cloudLogin" hidden>Войти через Google</button>
+    <details class="file-backup" id="fileBackup">
+      <summary>Дополнительная копия в файл · необязательно</summary>
+    <div id="fileSection">
+      <button class="filechip hidden" id="fileBtn" type="button"></button>
+      <p class="small" id="fileInfo"></p>
+      <div class="row">
+        <button class="btn" id="fileNewBtn">Создать резервный файл…</button>
+        <button class="btn" id="fileOpenBtn">Подключить существующий файл…</button>
+        <button class="btn hidden" id="fileOffBtn">Отключить</button>
+      </div>
+    </div>
+    </details>
+
+    <h3>Экспорт и импорт</h3>
+    <p class="small" id="ioMsg">Скачай резервную копию прогресса этой колоды или загрузи её из файла.</p>
+    <div class="row">
+      <button class="btn" id="exportBtn">Скачать прогресс</button>
+      <label class="btn">Загрузить прогресс<input type="file" id="importInput" accept=".json" hidden></label>
+      <button class="btn" id="resetBtn" style="color:var(--again)">Сбросить весь прогресс</button>
+    </div>
+
+    <h3>Как учить слова</h3>
+    <ul>
+      <li>Вспомни перевод и нажми «Показать ответ». На обороте есть перевод, транскрипция и пример.</li>
+      <li>Оцени, насколько легко было вспомнить слово. Если не вспомнил, нажми «Снова». Сложные слова будут возвращаться чаще.</li>
+      <li>У каждого направления своё расписание. Дневной лимит общий для всех тем и обоих направлений.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="../progress-storage.js"></script>
+<script src="cards.js"></script>
+<script src="../eng/study.js"></script>
+<script src="../autosave.js"></script>
+<script src="../sync-state.js"></script>
+<script src="../cloud-sync.js"></script>
+</body>
+</html>
