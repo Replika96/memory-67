@@ -4,7 +4,8 @@ window.DECK_TOPICS = {
   "2": "В магазине и кафе",
   "3": "Транспорт и дорога",
   "4": "Бытовые ситуации",
-  "5": "Разговор и уточнения"
+  "5": "Разговор и уточнения",
+  "6": "Предложения и ответы"
 };
 window.DECK = [
 
@@ -57,4 +58,22 @@ window.DECK = [
   { id: 38, batch: 5, en: "instead of", tr: "/ɪnˈsted əv/", ru: "вместо", ex: "Let's walk instead of taking the bus.", exRu: "Давай пойдём пешком вместо того, чтобы ехать на автобусе." },
   { id: 39, batch: 5, en: "What happened?", tr: "/wɒt ˈhæpənd/", ru: "Что случилось?", ex: "You look upset. What happened?", exRu: "Ты выглядишь расстроенным. Что случилось?" },
   { id: 40, batch: 5, en: "No problem.", tr: "/nəʊ ˈprɒbləm/", ru: "Без проблем. (в ответ на просьбу)", ex: "Can you wait five minutes? — No problem.", exRu: "Можешь подождать пять минут? — Без проблем." },
+
+  // Предложения и ответы
+  { id: 41, batch: 6, en: "What are you up to?", tr: "/wɒt ə juː ʌp tuː/", ru: "Чем занимаешься?", ex: "Hi, what are you up to? I'm just making dinner.", exRu: "Привет, чем занимаешься? Я вот готовлю ужин." },
+  { id: 42, batch: 6, en: "Do you feel like…?", tr: "/də juː fiːl laɪk/", ru: "Тебе хочется…? (предложение)", ex: "Do you feel like going for a walk?", exRu: "Хочешь прогуляться?" },
+  { id: 43, batch: 6, en: "Why don't we…?", tr: "/waɪ dəʊnt wiː/", ru: "Почему бы нам не…?", ex: "Why don't we eat outside?", exRu: "Почему бы нам не поесть на улице?" },
+  { id: 44, batch: 6, en: "Shall I…?", tr: "/ʃæl aɪ/", ru: "Мне…? (предложение что-то сделать)", ex: "Shall I open the window?", exRu: "Мне открыть окно?" },
+  { id: 45, batch: 6, en: "Would you mind…?", tr: "/wʊd juː maɪnd/", ru: "Не могли бы вы…? (вежливая просьба)", ex: "Would you mind closing the door?", exRu: "Не могли бы вы закрыть дверь?" },
+  { id: 46, batch: 6, en: "Could you give me a hand?", tr: "/kʊd juː ɡɪv miː ə hænd/", ru: "Не поможешь мне? (с каким-то делом)", ex: "Could you give me a hand with this box?", exRu: "Поможешь мне с этой коробкой?" },
+  { id: 47, batch: 6, en: "Go ahead.", tr: "/ɡəʊ əˈhed/", ru: "Да, конечно. (разрешение что-то сделать)", ex: "Can I sit here? — Go ahead.", exRu: "Можно здесь сесть? — Да, конечно." },
+  { id: 48, batch: 6, en: "Help yourself.", tr: "/help jəˈself/", ru: "Угощайся. (можно взять самому)", ex: "There are some biscuits on the table. Help yourself.", exRu: "На столе печенье. Угощайся." },
+  { id: 49, batch: 6, en: "I don't mind.", tr: "/aɪ dəʊnt maɪnd/", ru: "Я не против.", ex: "Is it OK if we walk? — I don't mind.", exRu: "Ничего, если мы пойдём пешком? — Я не против." },
+  { id: 50, batch: 6, en: "I'd rather…", tr: "/aɪd ˈrɑːðə/", ru: "Я бы предпочёл…", ex: "I'd rather stay at home tonight.", exRu: "Я бы предпочёл сегодня вечером остаться дома." },
+  { id: 51, batch: 6, en: "Maybe another time.", tr: "/ˈmeɪbi əˈnʌðə taɪm/", ru: "Может, в другой раз. (мягкий отказ)", ex: "Do you want to come with us? — Thanks, but maybe another time.", exRu: "Хочешь пойти с нами? — Спасибо, но, может, в другой раз." },
+  { id: 52, batch: 6, en: "Sounds good.", tr: "/saʊndz ɡʊd/", ru: "Звучит здорово. (в ответ на предложение)", ex: "Let's meet at seven. — Sounds good.", exRu: "Давай встретимся в семь. — Отлично." },
+  { id: 53, batch: 6, en: "That works for me.", tr: "/ðæt wɜːks fə miː/", ru: "Мне подходит. (о времени или плане)", ex: "How about Saturday morning? — That works for me.", exRu: "Как насчёт утра субботы? — Мне подходит." },
+  { id: 54, batch: 6, en: "Take your time.", tr: "/teɪk jə taɪm/", ru: "Не торопись.", ex: "I'm not ready yet. — Take your time.", exRu: "Я ещё не готов. — Не торопись." },
+  { id: 55, batch: 6, en: "Let me know.", tr: "/let miː nəʊ/", ru: "Дай мне знать.", ex: "Let me know if you can come.", exRu: "Дай мне знать, если сможешь прийти." },
+  { id: 56, batch: 6, en: "I'll get back to you.", tr: "/aɪl ɡet bæk tə juː/", ru: "Я отвечу тебе позже. (когда будет ответ)", ex: "I need to check my calendar. I'll get back to you tomorrow.", exRu: "Мне нужно свериться с календарём. Я отвечу тебе завтра." },
 ];
