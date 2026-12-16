@@ -5,7 +5,8 @@ window.DECK_TOPICS = {
   "3": "Транспорт и дорога",
   "4": "Бытовые ситуации",
   "5": "Разговор и уточнения",
-  "6": "Предложения и ответы"
+  "6": "Предложения и ответы",
+  "7": "Звонки и короткие разговоры"
 };
 window.DECK = [
 
@@ -76,4 +77,22 @@ window.DECK = [
   { id: 54, batch: 6, en: "Take your time.", tr: "/teɪk jə taɪm/", ru: "Не торопись.", ex: "I'm not ready yet. — Take your time.", exRu: "Я ещё не готов. — Не торопись." },
   { id: 55, batch: 6, en: "Let me know.", tr: "/let miː nəʊ/", ru: "Дай мне знать.", ex: "Let me know if you can come.", exRu: "Дай мне знать, если сможешь прийти." },
   { id: 56, batch: 6, en: "I'll get back to you.", tr: "/aɪl ɡet bæk tə juː/", ru: "Я отвечу тебе позже. (когда будет ответ)", ex: "I need to check my calendar. I'll get back to you tomorrow.", exRu: "Мне нужно свериться с календарём. Я отвечу тебе завтра." },
+
+  // Звонки и короткие разговоры
+  { id: 57, batch: 7, en: "Is now a good time?", tr: "/ɪz naʊ ə ɡʊd taɪm/", ru: "Тебе сейчас удобно говорить?", ex: "Hi, it's Ben. Is now a good time?", exRu: "Привет, это Бен. Тебе сейчас удобно говорить?" },
+  { id: 58, batch: 7, en: "Can I speak to…?", tr: "/kən aɪ spiːk tə/", ru: "Можно поговорить с…? (по телефону)", ex: "Hello, can I speak to Emma, please?", exRu: "Здравствуйте, можно поговорить с Эммой?" },
+  { id: 59, batch: 7, en: "Who's calling?", tr: "/huːz ˈkɔːlɪŋ/", ru: "Кто звонит?", ex: "She's busy right now. Who's calling, please?", exRu: "Она сейчас занята. Скажите, пожалуйста, кто звонит?" },
+  { id: 60, batch: 7, en: "Hold on a second.", tr: "/həʊld ɒn ə ˈsekənd/", ru: "Подожди секунду.", ex: "Hold on a second. I'll get my headphones.", exRu: "Подожди секунду. Я возьму наушники." },
+  { id: 61, batch: 7, en: "I can't hear you.", tr: "/aɪ kɑːnt hɪə juː/", ru: "Я тебя не слышу.", ex: "I can't hear you. I'm on a noisy bus.", exRu: "Я тебя не слышу. Я в автобусе, здесь шумно." },
+  { id: 62, batch: 7, en: "You're on mute.", tr: "/jɔː ɒn mjuːt/", ru: "У тебя выключен микрофон.", ex: "We can see you, but you're on mute.", exRu: "Мы тебя видим, но у тебя выключен микрофон." },
+  { id: 63, batch: 7, en: "Can I leave a message?", tr: "/kən aɪ liːv ə ˈmesɪdʒ/", ru: "Можно оставить сообщение?", ex: "If Sam isn't there, can I leave a message?", exRu: "Если Сэма нет, можно оставить сообщение?" },
+  { id: 64, batch: 7, en: "Can I call you back?", tr: "/kən aɪ kɔːl juː bæk/", ru: "Можно я тебе перезвоню?", ex: "I'm at the dentist. Can I call you back?", exRu: "Я у стоматолога. Можно я тебе перезвоню?" },
+  { id: 65, batch: 7, en: "I have to go.", tr: "/aɪ hæf tə ɡəʊ/", ru: "Мне пора.", ex: "I have to go. My train is here.", exRu: "Мне пора. Мой поезд подошёл." },
+  { id: 66, batch: 7, en: "How's it going?", tr: "/haʊz ɪt ˈɡəʊɪŋ/", ru: "Как дела? (неформальное приветствие)", ex: "Hey, how's it going? — Pretty good, thanks.", exRu: "Привет, как дела? — Неплохо, спасибо." },
+  { id: 67, batch: 7, en: "Long time no see!", tr: "/lɒŋ taɪm nəʊ siː/", ru: "Давно не виделись!", ex: "Hi, Nina! Long time no see!", exRu: "Привет, Нина! Давно не виделись!" },
+  { id: 68, batch: 7, en: "How did it go?", tr: "/haʊ dɪd ɪt ɡəʊ/", ru: "Как всё прошло?", ex: "You had your driving test today. How did it go?", exRu: "У тебя сегодня был экзамен по вождению. Как всё прошло?" },
+  { id: 69, batch: 7, en: "Not much.", tr: "/nɒt mʌtʃ/", ru: "Ничего особенного. (в ответ на вопрос о делах)", ex: "What did you do today? — Not much. I stayed at home.", exRu: "Что ты сегодня делал? — Ничего особенного. Я был дома." },
+  { id: 70, batch: 7, en: "I'm glad to hear that.", tr: "/aɪm ɡlæd tə hɪə ðæt/", ru: "Рад это слышать.", ex: "I feel better now. — I'm glad to hear that.", exRu: "Мне уже лучше. — Рад это слышать." },
+  { id: 71, batch: 7, en: "It was nice talking to you.", tr: "/ɪt wəz naɪs ˈtɔːkɪŋ tə juː/", ru: "Было приятно с тобой поговорить.", ex: "It was nice talking to you. Have a good evening!", exRu: "Было приятно с тобой поговорить. Хорошего вечера!" },
+  { id: 72, batch: 7, en: "Take care.", tr: "/teɪk keə/", ru: "Береги себя. (при прощании)", ex: "See you next week. Take care!", exRu: "Увидимся на следующей неделе. Береги себя!" },
 ];
