@@ -6,7 +6,8 @@ window.DECK_TOPICS = {
   "4": "Бытовые ситуации",
   "5": "Разговор и уточнения",
   "6": "Предложения и ответы",
-  "7": "Звонки и короткие разговоры"
+  "7": "Звонки и короткие разговоры",
+  "8": "Базовые слова для общения"
 };
 window.DECK = [
 
@@ -95,4 +96,30 @@ window.DECK = [
   { id: 70, batch: 7, en: "I'm glad to hear that.", tr: "/aɪm ɡlæd tə hɪə ðæt/", ru: "Рад это слышать.", ex: "I feel better now. — I'm glad to hear that.", exRu: "Мне уже лучше. — Рад это слышать." },
   { id: 71, batch: 7, en: "It was nice talking to you.", tr: "/ɪt wəz naɪs ˈtɔːkɪŋ tə juː/", ru: "Было приятно с тобой поговорить.", ex: "It was nice talking to you. Have a good evening!", exRu: "Было приятно с тобой поговорить. Хорошего вечера!" },
   { id: 72, batch: 7, en: "Take care.", tr: "/teɪk keə/", ru: "Береги себя. (при прощании)", ex: "See you next week. Take care!", exRu: "Увидимся на следующей неделе. Береги себя!" },
+
+  // Базовые слова для общения
+  { id: 73, batch: 8, en: "choose", tr: "/tʃuːz/", ru: "выбирать", ex: "You can choose any book.", exRu: "Ты можешь выбрать любую книгу." },
+  { id: 74, batch: 8, en: "decide", tr: "/dɪˈsaɪd/", ru: "принимать решение, решать", ex: "We need to decide today.", exRu: "Нам нужно принять решение сегодня." },
+  { id: 75, batch: 8, en: "happen", tr: "/ˈhæpən/", ru: "случаться, происходить", ex: "Mistakes happen.", exRu: "Ошибки случаются." },
+  { id: 76, batch: 8, en: "remember", tr: "/rɪˈmembə/", ru: "помнить, вспоминать", ex: "Do you remember her name?", exRu: "Ты помнишь её имя?" },
+  { id: 77, batch: 8, en: "forget", tr: "/fəˈɡet/", ru: "забывать", ex: "Don't forget your keys.", exRu: "Не забудь свои ключи." },
+  { id: 78, batch: 8, en: "explain", tr: "/ɪkˈspleɪn/", ru: "объяснять", ex: "Can you explain this rule?", exRu: "Можешь объяснить это правило?" },
+  { id: 79, batch: 8, en: "invite", tr: "/ɪnˈvaɪt/", ru: "приглашать", ex: "Let's invite Tom to the party.", exRu: "Давай пригласим Тома на вечеринку." },
+  { id: 80, batch: 8, en: "hope", tr: "/həʊp/", ru: "надеяться", ex: "I hope you feel better soon.", exRu: "Надеюсь, тебе скоро станет лучше." },
+  { id: 81, batch: 8, en: "mean", tr: "/miːn/", ru: "означать, значить", ex: "What does this word mean?", exRu: "Что означает это слово?" },
+  { id: 82, batch: 8, en: "wait", tr: "/weɪt/", ru: "ждать", ex: "Please wait here.", exRu: "Пожалуйста, подожди здесь." },
+  { id: 83, batch: 8, en: "busy", tr: "/ˈbɪzi/", ru: "занятый", ex: "I'm busy this afternoon.", exRu: "Я занят сегодня после обеда." },
+  { id: 84, batch: 8, en: "ready", tr: "/ˈredi/", ru: "готовый", ex: "Are you ready to leave?", exRu: "Ты готов уходить?" },
+  { id: 85, batch: 8, en: "tired", tr: "/ˈtaɪəd/", ru: "уставший", ex: "I'm tired after work.", exRu: "Я устал после работы." },
+  { id: 86, batch: 8, en: "worried", tr: "/ˈwʌrid/", ru: "обеспокоенный, взволнованный", ex: "She's worried about the exam.", exRu: "Она переживает из-за экзамена." },
+  { id: 87, batch: 8, en: "alone", tr: "/əˈləʊn/", ru: "один, без других людей", ex: "He lives alone.", exRu: "Он живёт один." },
+  { id: 88, batch: 8, en: "together", tr: "/təˈɡeðə/", ru: "вместе", ex: "Let's cook dinner together.", exRu: "Давай приготовим ужин вместе." },
+  { id: 89, batch: 8, en: "usually", tr: "/ˈjuːʒuəli/", ru: "обычно", ex: "I usually get up at seven.", exRu: "Я обычно встаю в семь." },
+  { id: 90, batch: 8, en: "almost", tr: "/ˈɔːlməʊst/", ru: "почти", ex: "It's almost midnight.", exRu: "Уже почти полночь." },
+  { id: 91, batch: 8, en: "enough", tr: "/ɪˈnʌf/", ru: "достаточно", ex: "Do we have enough time?", exRu: "У нас достаточно времени?" },
+  { id: 92, batch: 8, en: "already", tr: "/ɔːlˈredi/", ru: "уже", ex: "She's already at home.", exRu: "Она уже дома." },
+  { id: 93, batch: 8, en: "yet", tr: "/jet/", ru: "ещё (в отрицании), уже (в вопросе)", ex: "I'm not ready yet.", exRu: "Я ещё не готов." },
+  { id: 94, batch: 8, en: "still", tr: "/stɪl/", ru: "всё ещё, по-прежнему", ex: "Are you still at work?", exRu: "Ты всё ещё на работе?" },
+  { id: 95, batch: 8, en: "soon", tr: "/suːn/", ru: "скоро", ex: "I'll see you soon.", exRu: "Скоро увидимся." },
+  { id: 96, batch: 8, en: "maybe", tr: "/ˈmeɪbi/", ru: "может быть", ex: "Maybe we can meet tomorrow.", exRu: "Может быть, мы встретимся завтра." },
 ];
